@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last Stop: zombie shooter</title>
+<meta name="claude:search" content="Last Stop is a third-person 3D zombie shooter played in the browser with keyboard and mouse. The player does three random jobs, powers a radio, holds out and escapes a gas-station crossroads and motel by helicopter, or fights through a dark hospital to its rooftop, plays endless waves or takes a daily challenge, with three difficulty levels and permanent upgrades, using a rifle with a red dot sight, shotgun, pistol, SMG, scoped sniper rifle, fire axe and grenades against walkers, runners, crawlers, acid spitters, exploders, brutes and three bosses. The default is a dark, rainy horror night; a bright day is a menu option. Similar to a horde survival game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body class="menu">
+<canvas id="view"></canvas>
+<div id="scope"><i></i><i></i><b></b></div>
+<div id="hurt"></div>
+<div id="hud">
+  <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
+  <svg id="reload" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle id="rlK" cx="40" cy="40" r="34" pathLength="100"/></svg>
+  <div id="hitmark"><i></i><i></i></div>
+  <div id="dir"></div>
+  <div id="nums"></div>
+  <ul id="kills"></ul>
+  <p id="hint"><kbd id="hintK"></kbd><span id="hintT"></span></p>
+  <section id="job" class="corner"><div id="task"><strong id="taskA"></strong><span id="taskB"></span></div></section>
+  <section id="top" class="corner"><canvas id="map" width="352" height="352"></canvas>
+    <strong id="wave">Wave 1</strong><span id="left"></span>
+    <div id="score"><span id="combo"></span><strong id="pts">0</strong></div></section>
+  <section id="vitals" class="corner"><ul id="feed"></ul>
+    <div class="line shield"><div class="bar"><i id="shBar"></i></div></div>
+    <div class="line health"><strong id="hpTxt"></strong><div class="bar"><u id="hpLag"></u><i id="hpBar"></i></div></div></section>
+  <section id="guns" class="corner">
+    <div class="slots" id="slots"><div class="slot" id="s0"><kbd></kbd><img alt=""></div><div class="slot" id="s1"><kbd></kbd><img alt=""></div><div class="slot" id="s2"><kbd></kbd><img alt=""></div><div class="slot" id="s3"><kbd></kbd><img alt=""></div><div class="slot" id="s4"><kbd></kbd><img alt=""></div></div>
+    <div id="ammo"><div id="nade"><kbd></kbd><svg viewBox="0 0 24 24"><path d="M9 2h6v3h1.5c2 0 3 1.5 3 4h-2c0-1.4-.4-2-1-2H15v1.300a7 7 0 1 1-6 0z"/></svg><span id="gren">3</span></div><div id="tur" class="off"><kbd></kbd><svg viewBox="0 0 24 24"><path d="M3 5h11v2h7v2h-7v3h-3l5 9h-2.300L9.500 14.500 5.300 21H3l5-9H3z"/></svg><span id="turN">0</span></div>
+      <div id="pump" role="img"><div><i></i></div><div><i></i></div><div><i></i></div></div><span id="res"></span></div></section>
+  <div id="banner"><strong></strong><span></span></div>
+  <div id="boss"><strong id="bossN">The Titan</strong><b><i id="bossB"></i></b></div>
+  <div id="goal"><i></i><span id="goalT"></span></div>
+  <div id="prompt">Hold <kbd><i id="promptB"></i><span id="promptK">E</span></kbd> to <span id="promptT"></span></div>
+  <div id="radio"><strong>Radio</strong><span></span></div>
+  <div id="cards"><p>Pick one before the next wave</p><div></div></div>
+</div>
+<div id="cut"></div>
+<main id="menu" data-screen="home">
+  <h1 id="title">Last Stop</h1>
+  <dl id="stats"></dl>
+  <nav id="list" aria-label="Menu"><button id="play" class="item on" type="button" disabled>Loading…</button></nav>
+  <div id="panel"></div>
+  <p id="tag"></p>
+  <div id="info"></div>
+  <button id="back" type="button" hidden>Back <kbd>Esc</kbd></button>
+  <span id="purse" hidden></span>
+</main>
+<script type="module" src="js/game.js"></script>
+<script>addEventListener('error',e=>{const b=document.getElementById('play');if(b&&b.disabled){b.textContent='Could not load';document.getElementById('tag').textContent='The 3D engine did not start. Check that WebGL is on in this browser, then reload.'}},true)</script>
+</body>
+</html>
